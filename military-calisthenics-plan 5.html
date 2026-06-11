@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Update the title to reflect the new program name -->
+<!-- Updated title to reflect the new chosen name -->
+<!-- Updated title to reflect the chosen program name and brand -->
+<title>Ranger Fit Regiment | RANGER FIT</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Inter:wght@300;400;500;600&family=Share+Tech+Mono&display=swap');
+
+  :root {
+    /*
+      Updated color palette to evoke a military training aesthetic.
+      The new scheme uses dark forest greens for backgrounds, rich olive tones
+      for panels, and khaki/gold accents for call-to-action elements. Text
+      colors have been softened to maintain contrast against the darker
+      backgrounds. These variables control the entire theme of the page and
+      can be adjusted here to further tweak the look and feel.
+    */
+    --black:      #0B1D0B;
+    --charcoal:   #122112;
+    --steel:      #1B2D1B;
+    --panel:      #152415;
+    --border:     #2C3C2C;
+    --olive:      #556B2F;
+    --olive-light:#6C8435;
+    --acid:       #CFA842;
+    --acid-dim:   #B1973E;
+    --amber:      #E59834;
+    --red:        #BF5F5F;
+    --muted:      #738472;
+    --text-dim:   #99A299;
+    --text:       #D8E1D8;
+    --white:      #F8F8F3;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--olive); border-radius: 2px; }
+
+  /* ── UTILITY ── */
+  .mono { font-family: 'Share Tech Mono', monospace; }
+  .acid { color: var(--acid); }
+  .amber { color: var(--amber); }
+  .muted { color: var(--muted); }
+  .dim { color: var(--text-dim); }
+  .tag {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border: 1px solid var(--olive);
+    color: var(--acid-dim);
+    border-radius: 2px;
+    background: rgba(61,90,62,0.12);
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,12,14,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 22px;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--white);
+  }
+  .logo span { color: var(--acid); }
+  .header-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; letter-spacing: 1px;
+    color: var(--acid-dim);
+    border: 1px solid var(--olive);
+    padding: 4px 12px; border-radius: 2px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 24px 60px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    /* Use the uploaded hero image as the base layer. The gradients and black overlay add depth and ensure legibility. */
+    background:
+      url('hero.jpg') center/cover no-repeat,
+      radial-gradient(ellipse 70% 60% at 50% 0%, rgba(61,90,62,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(184,255,46,0.04) 0%, transparent 60%),
+      var(--black);
+  }
+  .grid-overlay {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(42,58,68,0.25) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(42,58,68,0.25) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 720px; }
+  .hero-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--acid-dim); margin-bottom: 24px;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; flex: 1; max-width: 60px;
+    height: 1px; background: var(--olive);
+  }
+  .hero-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(42px, 8vw, 88px);
+    font-weight: 900; line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .hero-name .highlight {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--acid);
+  }
+  .hero-sub {
+    font-size: 17px; color: var(--text-dim); margin-bottom: 40px;
+    font-weight: 300; max-width: 480px; margin-inline: auto;
+    margin-bottom: 40px;
+  }
+  .hero-stats {
+    display: flex; gap: 2px; justify-content: center;
+    margin-bottom: 48px; flex-wrap: wrap;
+  }
+  .hero-stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 16px 24px; flex: 1; min-width: 120px; max-width: 160px;
+    position: relative;
+  }
+  .hero-stat:first-child { border-radius: 6px 0 0 6px; }
+  .hero-stat:last-child { border-radius: 0 6px 6px 0; }
+  .hero-stat-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px; font-weight: 700; color: var(--acid);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--muted); margin-top: 4px;
+  }
+  .cta-primary {
+    display: inline-block;
+    background: var(--acid);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 18px;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 16px 48px; border-radius: 3px;
+    text-decoration: none; cursor: pointer; border: none;
+    transition: all 0.2s;
+    box-shadow: 0 0 32px rgba(184,255,46,0.2);
+  }
+  .cta-primary:hover {
+    background: #ccff44;
+    box-shadow: 0 0 48px rgba(184,255,46,0.4);
+    transform: translateY(-2px);
+  }
+
+  /* ── SECTION WRAPPER ── */
+  section { padding: 80px 24px; }
+  .container { max-width: 960px; margin: 0 auto; }
+  .section-header { margin-bottom: 48px; }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800; text-transform: uppercase;
+    color: var(--white); line-height: 1; margin-top: 10px;
+    letter-spacing: 1px;
+  }
+
+  /* ── PROGRESS CHART ── */
+  .chart-section { background: var(--charcoal); }
+  .chart-wrap {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 32px;
+  }
+  .chart-label-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+  }
+  .chart-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .chart-legend { display: flex; gap: 20px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-dim); }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-acid { background: var(--acid); }
+  .dot-muted { background: var(--muted); border: 1px solid var(--border); }
+  #progressChart {
+    width: 100%; height: 200px;
+    position: relative; overflow: visible;
+  }
+  .week-labels {
+    display: flex; justify-content: space-between;
+    margin-top: 8px; padding: 0 4px;
+  }
+  .week-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px; color: var(--muted); text-align: center;
+    flex: 1;
+  }
+  .milestone-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px; margin-top: 32px;
+  }
+  .milestone {
+    background: var(--steel);
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 16px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .milestone-icon {
+    font-size: 20px; min-width: 28px;
+  }
+  .milestone-text { font-size: 13px; color: var(--text-dim); }
+  .milestone-text strong { display: block; color: var(--text); font-size: 14px; margin-bottom: 2px; }
+
+  /* ── PLAN PHASES ── */
+  .phases-section { background: var(--black); }
+  .phases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .phase-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .phase-card:hover {
+    border-color: var(--olive);
+    transform: translateY(-3px);
+  }
+  .phase-card.active { border-color: var(--acid); }
+  .phase-header {
+    padding: 20px 24px;
+    background: var(--steel);
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .phase-number {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; color: var(--muted); letter-spacing: 2px;
+  }
+  .phase-duration { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--acid-dim); }
+  .phase-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 700; text-transform: uppercase;
+    color: var(--white); margin: 16px 24px 8px;
+  }
+  .phase-desc { font-size: 13px; color: var(--text-dim); padding: 0 24px 20px; }
+  .phase-exercises { padding: 0 24px 24px; }
+  /* updated exercise list to support images */
+  .exercise-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(42,58,68,0.5);
+    font-size: 13px;
+    color: var(--text);
+  }
+  .exercise-item:last-child { border-bottom: none; }
+  .exercise-item img.ex-img {
+    /* Increase icon size for better visibility and update border radius */
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+  .exercise-item .ex-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .exercise-item .ex-sets {
+    margin-left: auto;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--acid-dim);
+    white-space: nowrap;
+  }
+
+  /* ── CALORIE CALCULATOR ── */
+  .calculator-section { background: var(--charcoal); }
+  .calorie-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+    margin-bottom: 30px;
+  }
+  .calorie-form label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .calorie-form input,
+  .calorie-form select {
+    width: 100%;
+    padding: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+  }
+  .calorie-form button {
+    grid-column: 1 / -1;
+    align-self: start;
+    background: var(--acid);
+    color: var(--black);
+    padding: 14px;
+    border: none;
+    font-size: 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .calorie-form button:hover {
+    background: #ccff44;
+  }
+  .result-panel {
+    margin-top: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .result-panel strong {
+    color: var(--acid);
+  }
+
+  /* ── WEEKLY SCHEDULE ── */
+  .schedule-section { background: var(--charcoal); }
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .day-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 12px 8px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .day-card.rest { opacity: 0.45; }
+  .day-card.active-day {
+    border-color: var(--acid);
+    background: rgba(184,255,46,0.04);
+  }
+  .day-card:hover:not(.rest) {
+    border-color: var(--olive-light);
+    cursor: pointer;
+  }
+  .day-name {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px;
+  }
+  .day-focus {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700; text-transform: uppercase;
+    color: var(--text); line-height: 1.2;
+  }
+  .day-card.active-day .day-focus { color: var(--acid); }
+  .day-intensity {
+    display: flex; gap: 3px; justify-content: center;
+    margin-top: 8px;
+  }
+  .intensity-pip {
+    width: 6px; height: 6px; border-radius: 1px;
+    background: var(--border);
+  }
+  .intensity-pip.on { background: var(--acid); }
+  @media (max-width: 600px) {
+    .week-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* ── WORKOUT MODAL DETAIL ── */
+  .detail-section { background: var(--black); }
+  .workout-tabs {
+    display: flex; gap: 4px; margin-bottom: 24px; flex-wrap: wrap;
+  }
+  .tab-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: 14px;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 10px 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px; color: var(--text-dim);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--olive);
+    border-color: var(--olive-light);
+    color: var(--white);
+  }
+  .tab-btn:hover:not(.active) {
+    border-color: var(--olive);
+    color: var(--text);
+  }
+  .workout-panel { display: none; }
+  .workout-panel.active { display: block; }
+  .exercise-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--panel);
+    border-radius: 8px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .exercise-table th {
+    background: var(--steel);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); padding: 12px 16px; text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .exercise-table td {
+    padding: 14px 16px; border-bottom: 1px solid rgba(42,58,68,0.4);
+    font-size: 13px; color: var(--text);
+    vertical-align: middle;
+  }
+  .exercise-table tr:last-child td { border-bottom: none; }
+  .exercise-table tr:hover td { background: rgba(61,90,62,0.08); }
+  .muscle-tag {
+    display: inline-block;
+    font-size: 10px; padding: 2px 8px;
+    background: rgba(61,90,62,0.2);
+    border: 1px solid var(--olive);
+    border-radius: 2px; color: var(--acid-dim);
+    font-family: 'Share Tech Mono', monospace;
+    margin-right: 4px; margin-bottom: 2px;
+  }
+  .diff-badge {
+    font-size: 10px; padding: 2px 8px;
+    border-radius: 2px;
+    font-family: 'Share Tech Mono', monospace;
+    font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .diff-beginner { background: rgba(80,180,80,0.15); color: #60D060; border: 1px solid #60D060; }
+  .diff-intermediate { background: rgba(245,166,35,0.15); color: var(--amber); border: 1px solid var(--amber); }
+  .diff-advanced { background: rgba(232,64,64,0.15); color: var(--red); border: 1px solid var(--red); }
+
+  /* ── NUTRITION ── */
+  .nutrition-section { background: var(--charcoal); }
+  .macro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px; margin-bottom: 32px;
+  }
+  .macro-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 20px;
+    text-align: center;
+  }
+  .macro-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px; font-weight: 700; line-height: 1;
+  }
+  .macro-unit { font-size: 13px; color: var(--muted); }
+  .macro-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); margin-top: 6px;
+  }
+  .macro-bar {
+    height: 3px; border-radius: 2px;
+    margin-top: 12px; background: var(--border);
+    overflow: hidden;
+  }
+  .macro-fill { height: 100%; border-radius: 2px; transition: width 1s ease; }
+
+  /* ── BMI / BODY METRICS ── */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 600px) { .metrics-grid { grid-template-columns: 1fr; } }
+  .metric-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 24px;
+  }
+  .bmi-gauge-wrap { display: flex; justify-content: center; margin: 20px 0; }
+  .bmi-gauge {
+    position: relative; width: 160px; height: 80px;
+    overflow: visible;
+  }
+  .progress-row { margin-top: 16px; }
+  .progress-item {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .progress-label { font-size: 12px; color: var(--text-dim); min-width: 100px; }
+  .progress-bar {
+    flex: 1; height: 6px; background: var(--steel);
+    border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 3px;
+    background: linear-gradient(90deg, var(--olive), var(--acid));
+    transition: width 1.2s ease;
+  }
+  .progress-val {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px; color: var(--acid-dim); min-width: 36px; text-align: right;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .social-section { background: var(--black); }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .testi-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 24px;
+  }
+  .testi-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--steel);
+    border: 2px solid var(--olive);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .testi-name { font-weight: 600; font-size: 14px; color: var(--white); }
+  .testi-rank { font-size: 11px; color: var(--muted); }
+  .testi-stars { color: var(--amber); font-size: 13px; margin-bottom: 10px; }
+  .testi-text { font-size: 13px; color: var(--text-dim); line-height: 1.7; }
+  .testi-result {
+    margin-top: 14px; padding: 10px 14px;
+    background: rgba(61,90,62,0.15);
+    border-left: 3px solid var(--acid);
+    border-radius: 0 4px 4px 0;
+    font-size: 13px; color: var(--acid-dim); font-weight: 600;
+  }
+
+  /* ── FEATURES / WHY ── */
+  .why-section { background: var(--charcoal); }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .feature-card {
+    padding: 24px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.2s;
+  }
+  .feature-card:hover { border-color: var(--olive); }
+  .feature-icon { font-size: 28px; margin-bottom: 14px; }
+  .feature-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 700; text-transform: uppercase;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .feature-desc { font-size: 13px; color: var(--text-dim); line-height: 1.7; }
+
+  /* ── TIMER / SAMPLE WORKOUT ── */
+  .timer-section { background: var(--black); }
+  .timer-app {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 32px;
+    text-align: center; max-width: 480px; margin: 0 auto;
+  }
+  .timer-display {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 72px; color: var(--acid);
+    line-height: 1; margin: 24px 0;
+    text-shadow: 0 0 20px rgba(184,255,46,0.3);
+  }
+  .timer-exercise {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px; font-weight: 700; text-transform: uppercase;
+    color: var(--white); margin-bottom: 6px;
+  }
+  .timer-next { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+  .timer-controls { display: flex; gap: 12px; justify-content: center; }
+  .btn-timer {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 16px;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 12px 28px; border-radius: 4px; border: none; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-start {
+    background: var(--acid); color: var(--black);
+    box-shadow: 0 0 20px rgba(184,255,46,0.2);
+  }
+  .btn-start:hover { background: #ccff44; }
+  .btn-reset {
+    background: transparent;
+    border: 1px solid var(--border); color: var(--text-dim);
+  }
+  .btn-reset:hover { border-color: var(--muted); color: var(--text); }
+  .timer-progress-bar {
+    height: 4px; background: var(--border);
+    border-radius: 2px; margin-bottom: 24px; overflow: hidden;
+  }
+  .timer-progress-fill {
+    height: 100%; background: var(--acid);
+    border-radius: 2px; transition: width 1s linear;
+  }
+
+  /* ── EXERCISE GALLERY ── */
+  .exercise-gallery {
+    background: var(--charcoal);
+    padding: 80px 24px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .gallery-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  }
+  .gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .gallery-card:hover img {
+    transform: scale(1.05);
+  }
+  .gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.65);
+    color: var(--white);
+    backdrop-filter: blur(2px);
+  }
+  .gallery-overlay h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .gallery-overlay ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .gallery-overlay li {
+    margin-bottom: 4px;
+  }
+
+  /* ── PROGRESS SAMPLE ── */
+  .progress-sample {
+    background: var(--black);
+    padding: 80px 24px;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .progress-sample .progress-image {
+    flex: 1 1 320px;
+  }
+  .progress-sample .progress-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  }
+  .progress-sample .progress-text {
+    flex: 1 1 320px;
+    color: var(--text);
+  }
+  .progress-sample .progress-text h3 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .progress-sample .progress-text p {
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 480px;
+  }
+  .exercise-queue {
+    display: flex; gap: 6px; justify-content: center;
+    flex-wrap: wrap; margin-top: 20px;
+  }
+  .queue-item {
+    font-size: 11px; padding: 4px 10px;
+    background: var(--steel); border: 1px solid var(--border);
+    border-radius: 3px; color: var(--muted);
+  }
+  .queue-item.current {
+    background: rgba(61,90,62,0.3);
+    border-color: var(--olive-light); color: var(--acid-dim);
+  }
+  .queue-item.done { opacity: 0.3; text-decoration: line-through; }
+
+  /* ── FAQ ── */
+  .faq-section { background: var(--charcoal); }
+  .faq-list { max-width: 680px; }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+  .faq-q {
+    width: 100%; background: none; border: none;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; cursor: pointer;
+    font-size: 15px; color: var(--text); font-family: 'Inter', sans-serif;
+    text-align: left; gap: 16px;
+  }
+  .faq-q:hover { color: var(--white); }
+  .faq-icon { color: var(--acid); font-size: 20px; min-width: 20px; transition: transform 0.2s; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    font-size: 14px; color: var(--text-dim); line-height: 1.8;
+    max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.2s;
+    padding-bottom: 0;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding-bottom: 20px; }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    background: var(--charcoal);
+    padding: 100px 24px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .final-cta-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(61,90,62,0.15) 0%, transparent 70%);
+  }
+  .final-cta-content { position: relative; z-index: 2; max-width: 600px; margin: 0 auto; }
+  .cta-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 900; text-transform: uppercase;
+    color: var(--white); line-height: 1; margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .cta-sub { font-size: 16px; color: var(--text-dim); margin-bottom: 36px; }
+  .guarantee-note {
+    margin-top: 20px; font-size: 12px; color: var(--muted);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+    text-align: center;
+  }
+  footer p { font-size: 12px; color: var(--muted); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+    padding: 20px;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal-box {
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 36px;
+    max-width: 480px; width: 100%;
+    transform: translateY(20px);
+    transition: transform 0.3s;
+  }
+  .modal-overlay.open .modal-box { transform: none; }
+  .modal-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px; font-weight: 800; text-transform: uppercase;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .modal-sub { font-size: 14px; color: var(--text-dim); margin-bottom: 24px; }
+  .form-group { margin-bottom: 16px; }
+  .form-label {
+    display: block; font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+  .form-input {
+    width: 100%; background: var(--steel);
+    border: 1px solid var(--border); border-radius: 4px;
+    padding: 12px 14px; color: var(--text);
+    font-size: 14px; font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus { outline: none; border-color: var(--olive); }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: none; border: none; color: var(--muted);
+    font-size: 22px; cursor: pointer;
+  }
+  .modal-close:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <!-- Updated logo to reflect the new program branding -->
+  <!-- Updated logo to reflect new brand -->
+  <div class="logo">RANGER<span> FIT</span></div>
+  <div class="header-badge mono">MISSION READY</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">CLASSIFIED REPORT — OPERATOR PROFILE</div>
+    <h1 class="hero-name">
+      YOUR<br><span class="highlight">RANGER</span><br>FIT REGIMENT
+    </h1>
+    <p class="hero-sub">Based on your assessment, we've built a personalized 12‑week Ranger Fit Regiment program to forge an elite‑level body — no gym required. Your mission is to show up, execute, and evolve.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">12</div>
+        <div class="hero-stat-label">Weeks</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">−14kg</div>
+        <div class="hero-stat-label">Target Drop</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">5×</div>
+        <div class="hero-stat-label">Days/Week</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">45m</div>
+        <div class="hero-stat-label">Per Session</div>
+      </div>
+    </div>
+    <button class="cta-primary" onclick="openModal()">START YOUR MISSION →</button>
+  </div>
+</div>
+
+<!-- PROGRESS PROJECTION -->
+<section class="chart-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">PROJECTION</span>
+      <h2 class="section-title">Your 12-Week<br>Transformation Arc</h2>
+    </div>
+    <div class="chart-wrap reveal">
+      <div class="chart-label-row">
+        <span class="chart-title">Body Composition Progress</span>
+        <div class="chart-legend">
+          <div class="legend-item"><div class="legend-dot dot-acid"></div>Muscle Gain</div>
+          <div class="legend-item"><div class="legend-dot dot-muted"></div>Fat Loss</div>
+        </div>
+      </div>
+      <svg id="progressChart" viewBox="0 0 900 200" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="muscleGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#B8FF2E" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#B8FF2E" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="fatGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5A7080" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#5A7080" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Grid lines -->
+        <line x1="0" y1="50" x2="900" y2="50" stroke="#2A3A44" stroke-width="1"/>
+        <line x1="0" y1="100" x2="900" y2="100" stroke="#2A3A44" stroke-width="1"/>
+        <line x1="0" y1="150" x2="900" y2="150" stroke="#2A3A44" stroke-width="1"/>
+        <!-- Fat Loss Area (decreasing) -->
+        <path d="M0,40 C100,50 200,80 300,95 S500,130 600,145 S750,160 900,168 L900,200 L0,200 Z" fill="url(#fatGrad)"/>
+        <path d="M0,40 C100,50 200,80 300,95 S500,130 600,145 S750,160 900,168" fill="none" stroke="#5A7080" stroke-width="2" stroke-dasharray="5,4"/>
+        <!-- Muscle Gain Area (increasing) -->
+        <path d="M0,180 C100,175 200,160 300,140 S450,105 600,80 S750,50 900,25 L900,200 L0,200 Z" fill="url(#muscleGrad)"/>
+        <path d="M0,180 C100,175 200,160 300,140 S450,105 600,80 S750,50 900,25" fill="none" stroke="#B8FF2E" stroke-width="2.5"/>
+        <!-- Phase dividers -->
+        <line x1="300" y1="0" x2="300" y2="200" stroke="#3D5A3E" stroke-width="1" stroke-dasharray="3,4"/>
+        <line x1="600" y1="0" x2="600" y2="200" stroke="#3D5A3E" stroke-width="1" stroke-dasharray="3,4"/>
+        <text x="150" y="18" text-anchor="middle" fill="#4E7350" font-size="10" font-family="'Share Tech Mono',monospace" letter-spacing="1">PHASE 1</text>
+        <text x="450" y="18" text-anchor="middle" fill="#4E7350" font-size="10" font-family="'Share Tech Mono',monospace" letter-spacing="1">PHASE 2</text>
+        <text x="750" y="18" text-anchor="middle" fill="#4E7350" font-size="10" font-family="'Share Tech Mono',monospace" letter-spacing="1">PHASE 3</text>
+        <!-- Dot markers -->
+        <circle cx="0" cy="180" r="4" fill="#B8FF2E"/>
+        <circle cx="300" cy="140" r="4" fill="#B8FF2E"/>
+        <circle cx="600" cy="80" r="4" fill="#B8FF2E"/>
+        <circle cx="900" cy="25" r="5" fill="#B8FF2E" stroke="#0A0C0E" stroke-width="2"/>
+      </svg>
+      <div class="week-labels">
+        <span class="week-label">W1</span><span class="week-label">W2</span>
+        <span class="week-label">W3</span><span class="week-label">W4</span>
+        <span class="week-label">W5</span><span class="week-label">W6</span>
+        <span class="week-label">W7</span><span class="week-label">W8</span>
+        <span class="week-label">W9</span><span class="week-label">W10</span>
+        <span class="week-label">W11</span><span class="week-label">W12</span>
+      </div>
+      <div class="milestone-row">
+        <div class="milestone">
+          <div class="milestone-icon">⚡</div>
+          <div class="milestone-text"><strong>Week 2</strong>Baseline strength locked. First rep PRs expected.</div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-icon">🔥</div>
+          <div class="milestone-text"><strong>Week 6</strong>Visible body recomposition. Fat loss accelerates.</div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-icon">🎖️</div>
+          <div class="milestone-text"><strong>Week 12</strong>Mission complete. Elite fitness standard achieved.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALORIE CALCULATOR -->
+<section class="calculator-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">Nutrition &amp; Hydration</span>
+      <h2 class="section-title">Calorie &amp; Hydration Calculator</h2>
+      <p class="section-desc" style="font-size:13px;color:var(--text-dim);max-width:640px;margin-top:10px;">
+        Use this tool to estimate your daily energy needs using the Mifflin–St Jeor equation<span class="mono">*</span> and multiply by an activity factor. Proper hydration and macro balance are also recommended.
+      </p>
+    </div>
+    <form id="calorieForm" class="calorie-form" onsubmit="calculateCalories(event)">
+      <div class="form-group">
+        <label for="gender">Gender</label>
+        <select id="gender">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="age">Age (years)</label>
+        <input type="number" id="age" min="0" required>
+      </div>
+      <div class="form-group">
+        <label for="height">Height (cm)</label>
+        <input type="number" id="height" min="0" required>
+      </div>
+      <div class="form-group">
+        <label for="weight">Weight (kg)</label>
+        <input type="number" id="weight" min="0" required>
+      </div>
+      <div class="form-group">
+        <label for="activity">Activity Level</label>
+        <select id="activity">
+          <option value="1.2">Sedentary (little or no exercise)</option>
+          <option value="1.375">Light (1–3 days/week)</option>
+          <option value="1.55">Moderate (3–5 days/week)</option>
+          <option value="1.725">Active (6–7 days/week)</option>
+          <option value="1.9">Extra Active (2× per day)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="goal">Goal</label>
+        <select id="goal">
+          <option value="maintain">Maintain</option>
+          <option value="loss">Weight Loss</option>
+          <option value="gain">Muscle Gain</option>
+        </select>
+      </div>
+      <button type="submit">Calculate</button>
+    </form>
+    <div id="calorieResult" class="result-panel" style="display:none;"></div>
+    <p class="mono dim" style="font-size:9px;margin-top:8px;max-width:640px;">
+      *Mifflin–St Jeor equation: BMR = (10 × weight&nbsp;[kg] + 6.25 × height&nbsp;[cm] – 5 × age&nbsp;[years] + 5 for men / – 161 for women). Multiply BMR by your activity factor to estimate total daily energy expenditure.
+    </p>
+  </div>
+</section>
+<!-- BODY METRICS -->
+<section style="background:var(--black); padding: 60px 24px;">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">ASSESSMENT</span>
+      <h2 class="section-title">Your Body<br>Metrics Report</h2>
+    </div>
+    <div class="metrics-grid reveal">
+      <div class="metric-panel">
+        <p class="dim mono" style="font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">BMI Status</p>
+        <div class="bmi-gauge-wrap">
+          <svg class="bmi-gauge" viewBox="0 0 160 90">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#60D060"/>
+                <stop offset="40%" stop-color="#F5A623"/>
+                <stop offset="70%" stop-color="#E84040"/>
+                <stop offset="100%" stop-color="#990000"/>
+              </linearGradient>
+            </defs>
+            <path d="M20,80 A60,60 0 0,1 140,80" fill="none" stroke="#2A3A44" stroke-width="14" stroke-linecap="round"/>
+            <path d="M20,80 A60,60 0 0,1 140,80" fill="none" stroke="url(#gaugeGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="60"/>
+            <!-- needle at 24.5 BMI = ~normal -->
+            <line x1="80" y1="80" x2="80" y2="28" stroke="#F0F8FF" stroke-width="2.5" stroke-linecap="round" transform="rotate(-15, 80, 80)"/>
+            <circle cx="80" cy="80" r="5" fill="#F0F8FF"/>
+            <text x="80" y="70" text-anchor="middle" fill="#B8FF2E" font-size="14" font-family="'Barlow Condensed'" font-weight="700">24.5</text>
+            <text x="80" y="86" text-anchor="middle" fill="#8AA0B0" font-size="8" font-family="'Share Tech Mono'" letter-spacing="1">BMI</text>
+            <text x="20" y="92" fill="#60D060" font-size="8" font-family="'Share Tech Mono'">FIT</text>
+            <text x="130" y="92" text-anchor="end" fill="#E84040" font-size="8" font-family="'Share Tech Mono'">OVR</text>
+          </svg>
+        </div>
+        <div class="progress-row">
+          <div class="progress-item">
+            <span class="progress-label">Body Fat %</span>
+            <div class="progress-bar"><div class="progress-fill" style="width:72%" data-width="72"></div></div>
+            <span class="progress-val">21%</span>
+          </div>
+          <div class="progress-item">
+            <span class="progress-label">Muscle Mass</span>
+            <div class="progress-bar"><div class="progress-fill" style="width:58%" data-width="58"></div></div>
+            <span class="progress-val">58%</span>
+          </div>
+          <div class="progress-item">
+            <span class="progress-label">VO2 Estimate</span>
+            <div class="progress-bar"><div class="progress-fill" style="width:45%" data-width="45"></div></div>
+            <span class="progress-val">42ml</span>
+          </div>
+        </div>
+      </div>
+      <div class="metric-panel">
+        <p class="dim mono" style="font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;">Calorie Targets</p>
+        <div style="margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
+            <span style="font-size:13px;color:var(--text-dim);">Daily Calories</span>
+            <span id="dailyCaloriesVal" style="font-family:'Barlow Condensed';font-size:28px;font-weight:700;color:var(--acid);">0<span style="font-size:14px;color:var(--muted);font-family:'Inter';font-weight:400;"> kcal</span></span>
+          </div>
+          <div style="height:3px;background:var(--border);border-radius:2px;overflow:hidden;">
+            <div style="height:100%;width:73%;background:linear-gradient(90deg,var(--olive),var(--acid));border-radius:2px;"></div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:var(--steel);border-radius:6px;padding:14px;text-align:center;border:1px solid var(--border);">
+            <div id="proteinVal" style="font-family:'Barlow Condensed';font-size:24px;font-weight:700;color:var(--amber);">0g</div>
+            <div class="mono" style="font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:4px;">PROTEIN</div>
+          </div>
+          <div style="background:var(--steel);border-radius:6px;padding:14px;text-align:center;border:1px solid var(--border);">
+            <div id="carbsVal" style="font-family:'Barlow Condensed';font-size:24px;font-weight:700;color:var(--acid-dim);">0g</div>
+            <div class="mono" style="font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:4px;">CARBS</div>
+          </div>
+          <div style="background:var(--steel);border-radius:6px;padding:14px;text-align:center;border:1px solid var(--border);">
+            <div id="fatVal" style="font-family:'Barlow Condensed';font-size:24px;font-weight:700;color:var(--text-dim);">0g</div>
+            <div class="mono" style="font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:4px;">FAT</div>
+          </div>
+          <div style="background:var(--steel);border-radius:6px;padding:14px;text-align:center;border:1px solid var(--border);">
+            <div style="font-family:'Barlow Condensed';font-size:24px;font-weight:700;color:var(--red);">−500</div>
+            <div class="mono" style="font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:4px;">DEFICIT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASES -->
+<section class="phases-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">PROGRAM STRUCTURE</span>
+      <h2 class="section-title">3-Phase<br>Ranger Protocol</h2>
+    </div>
+    <div class="phases-grid reveal">
+
+      <div class="phase-card active" onclick="selectPhase(this)">
+        <div class="phase-header">
+          <span class="phase-number">PHASE // 01</span>
+          <span class="phase-duration">WK 1–4</span>
+        </div>
+        <h3 class="phase-name">Foundation<br>& Conditioning</h3>
+        <p class="phase-desc">Establish movement patterns, build aerobic base, and ingrain military-grade discipline. High volume, moderate intensity.</p>
+        <div class="phase-exercises">
+          <div class="exercise-item">
+            <img src="pushup.png" alt="Push-Up Progressions" class="ex-img">
+            <span class="ex-name">Push-Up Progressions</span>
+            <span class="ex-sets">4 × 15–25</span>
+          </div>
+          <div class="exercise-item">
+            <img src="squat.png" alt="Air Squats & Lunges" class="ex-img">
+            <span class="ex-name">Air Squats & Lunges</span>
+            <span class="ex-sets">4 × 20</span>
+          </div>
+          <div class="exercise-item">
+            <img src="row.png" alt="Dead Hangs & Rows" class="ex-img">
+            <span class="ex-name">Dead Hangs & Rows</span>
+            <span class="ex-sets">3 × 30s</span>
+          </div>
+          <div class="exercise-item">
+            <img src="run.png" alt="Interval Runs" class="ex-img">
+            <span class="ex-name">Interval Runs</span>
+            <span class="ex-sets">20 min</span>
+          </div>
+          <div class="exercise-item">
+            <img src="plank.png" alt="Plank Circuit" class="ex-img">
+            <span class="ex-name">Plank Circuit</span>
+            <span class="ex-sets">3 × 45s</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card" onclick="selectPhase(this)">
+        <div class="phase-header">
+          <span class="phase-number">PHASE // 02</span>
+          <span class="phase-duration">WK 5–8</span>
+        </div>
+        <h3 class="phase-name">Strength<br>& Power</h3>
+        <p class="phase-desc">Progressive overload via tempo, pauses, and plyometrics. Build explosive functional strength at combat-ready intensity.</p>
+        <div class="phase-exercises">
+          <div class="exercise-item">
+            <img src="row.png" alt="Pull-Up Progressions" class="ex-img">
+            <span class="ex-name">Pull-Up Progressions</span>
+            <span class="ex-sets">5 × 6–10</span>
+          </div>
+          <div class="exercise-item">
+            <img src="pushup.png" alt="Clap Push-Ups" class="ex-img">
+            <span class="ex-name">Clap Push-Ups</span>
+            <span class="ex-sets">4 × 8</span>
+          </div>
+          <div class="exercise-item">
+            <img src="squat.png" alt="Pistol Squat Prep" class="ex-img">
+            <span class="ex-name">Pistol Squat Prep</span>
+            <span class="ex-sets">3 × 5 EA</span>
+          </div>
+          <div class="exercise-item">
+            <img src="run.png" alt="Burpee Ladders" class="ex-img">
+            <span class="ex-name">Burpee Ladders</span>
+            <span class="ex-sets">5–10–15</span>
+          </div>
+          <div class="exercise-item">
+            <img src="plank.png" alt="L-Sit Holds" class="ex-img">
+            <span class="ex-name">L-Sit Holds</span>
+            <span class="ex-sets">4 × 15s</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card" onclick="selectPhase(this)">
+        <div class="phase-header">
+          <span class="phase-number">PHASE // 03</span>
+          <span class="phase-duration">WK 9–12</span>
+        </div>
+        <h3 class="phase-name">Elite<br>Forging</h3>
+        <p class="phase-desc">Max intensity. Full military PT standards — AMRAP circuits, grinder sets, and field-grade conditioning tests.</p>
+        <div class="phase-exercises">
+          <div class="exercise-item">
+            <img src="row.png" alt="Muscle-Up Attempts" class="ex-img">
+            <span class="ex-name">Muscle-Up Attempts</span>
+            <span class="ex-sets">3 × max</span>
+          </div>
+          <div class="exercise-item">
+            <img src="squat.png" alt="Pistol Squats" class="ex-img">
+            <span class="ex-name">Pistol Squats</span>
+            <span class="ex-sets">4 × 8 EA</span>
+          </div>
+          <div class="exercise-item">
+            <img src="pushup.png" alt="AMRAP Push-Up Grinder" class="ex-img">
+            <span class="ex-name">AMRAP Push-Up Grinder</span>
+            <span class="ex-sets">5 × AMRAP</span>
+          </div>
+          <div class="exercise-item">
+            <img src="run.png" alt="Weighted Ruck March" class="ex-img">
+            <span class="ex-name">Weighted Ruck March</span>
+            <span class="ex-sets">5km</span>
+          </div>
+          <div class="exercise-item">
+            <img src="run.png" alt="Full PT Test Sim" class="ex-img">
+            <span class="ex-name">Full PT Test Sim</span>
+            <span class="ex-sets">Weekly</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WEEKLY SCHEDULE -->
+<section class="schedule-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">SCHEDULE</span>
+      <h2 class="section-title">Weekly<br>Operations Order</h2>
+    </div>
+    <div class="week-grid reveal">
+      <div class="day-card active-day">
+        <div class="day-name">MON</div>
+        <div class="day-focus">Upper Body Push</div>
+        <div class="day-intensity">
+          <div class="intensity-pip on"></div>
+          <div class="intensity-pip on"></div>
+          <div class="intensity-pip on"></div>
+          <div class="intensity-pip"></div>
+        </div>
+      </div>
+      <div class="day-card">
+        <div class="day-name">TUE</div>
+        <div class="day-focus">Cardio & Core</div>
+        <div class="day-intensity">
+          <div class="intensity-pip on"></div>
+          <div class="intensity-pip on"></div>
+          <div class="intensity-pip"></div>
+          <div class="intensity-pip"></div>
+        </div>
+      </div>
+      <div class="day-card">
+        <div class="day-name">WED</div>
+        <div class="day-focus">Lower Body</div>
+        <div class="day-intensity">
+          <div class="intensity-pip on"></div>
+          <div class="intensity-pip on"></div>
+          <div class="intensity-pip on"></div>
+          <div class="intensity-pip on"></div>
+        </div>
+      </div>
+      <div class="day-card rest">
+        <div class="day-name">THU</div>
+        <div class="day-focus">Active Rest</div>
+        <div class="day-intensity">
+          <div class="intensity-pip"></div>
+          <div class="intensity-pip"></div>
+          <div class="intensity-pip"></div>
+          <div class="intensity-pip"></div>
+        </div>
+      </div>
+      <div class="day-card">
+        <div class="day-name">FRI</div>
+        <div class="day-focus">Upper Pull + Core</div>
+        <div class="day-intensity">
+          <div class="intensity-pip on"></div>
+          <div class="intensity-pip on"></div>
+          <div class="intensity-pip on"></div>
+          <div class="intensity-pip"></div>
+        </div>
+      </div>
+      <div class="day-card">
+        <div class="day-name">SAT</div>
+        <div class="day-focus">Full Body HIIT</div>
+        <div class="day-intensity">
+          <div class="intensity-pip on"></div>
+          <div class="intensity-pip on"></div>
+          <div class="intensity-pip on"></div>
+          <div class="intensity-pip on"></div>
+        </div>
+      </div>
+      <div class="day-card rest">
+        <div class="day-name">SUN</div>
+        <div class="day-focus">Recovery</div>
+        <div class="day-intensity">
+          <div class="intensity-pip"></div>
+          <div class="intensity-pip"></div>
+          <div class="intensity-pip"></div>
+          <div class="intensity-pip"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXERCISE DATABASE -->
+<section class="detail-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">EXERCISE DATABASE</span>
+      <h2 class="section-title">Movement<br>Intelligence</h2>
+    </div>
+    <div class="workout-tabs reveal">
+      <button class="tab-btn active" onclick="switchTab(this,'push')">Push</button>
+      <button class="tab-btn" onclick="switchTab(this,'pull')">Pull</button>
+      <button class="tab-btn" onclick="switchTab(this,'legs')">Legs</button>
+      <button class="tab-btn" onclick="switchTab(this,'core')">Core</button>
+      <button class="tab-btn" onclick="switchTab(this,'cardio')">Cardio</button>
+    </div>
+
+    <div id="push" class="workout-panel active">
+      <table class="exercise-table">
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Muscles</th><th>Level</th></tr></thead>
+        <tbody>
+          <tr><td>Standard Push-Up</td><td class="mono" style="color:var(--acid-dim)">4 × 20</td><td><span class="muscle-tag">Chest</span><span class="muscle-tag">Triceps</span></td><td><span class="diff-badge diff-beginner">Recruit</span></td></tr>
+          <tr><td>Wide Grip Push-Up</td><td class="mono" style="color:var(--acid-dim)">4 × 15</td><td><span class="muscle-tag">Chest</span><span class="muscle-tag">Delts</span></td><td><span class="diff-badge diff-beginner">Recruit</span></td></tr>
+          <tr><td>Diamond Push-Up</td><td class="mono" style="color:var(--acid-dim)">3 × 12</td><td><span class="muscle-tag">Triceps</span><span class="muscle-tag">Chest</span></td><td><span class="diff-badge diff-intermediate">Operator</span></td></tr>
+          <tr><td>Archer Push-Up</td><td class="mono" style="color:var(--acid-dim)">3 × 8 EA</td><td><span class="muscle-tag">Chest</span><span class="muscle-tag">Core</span></td><td><span class="diff-badge diff-intermediate">Operator</span></td></tr>
+          <tr><td>Pike Push-Up</td><td class="mono" style="color:var(--acid-dim)">4 × 10</td><td><span class="muscle-tag">Delts</span><span class="muscle-tag">Triceps</span></td><td><span class="diff-badge diff-intermediate">Operator</span></td></tr>
+          <tr><td>Handstand Push-Up</td><td class="mono" style="color:var(--acid-dim)">3 × 5</td><td><span class="muscle-tag">Delts</span><span class="muscle-tag">Traps</span></td><td><span class="diff-badge diff-advanced">Elite</span></td></tr>
+          <tr><td>Clap Push-Up</td><td class="mono" style="color:var(--acid-dim)">4 × 8</td><td><span class="muscle-tag">Chest</span><span class="muscle-tag">Fast-Twitch</span></td><td><span class="diff-badge diff-advanced">Elite</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="pull" class="workout-panel">
+      <table class="exercise-table">
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Muscles</th><th>Level</th></tr></thead>
+        <tbody>
+          <tr><td>Dead Hang</td><td class="mono" style="color:var(--acid-dim)">3 × 45s</td><td><span class="muscle-tag">Grip</span><span class="muscle-tag">Lats</span></td><td><span class="diff-badge diff-beginner">Recruit</span></td></tr>
+          <tr><td>Scapular Pull-Up</td><td class="mono" style="color:var(--acid-dim)">3 × 10</td><td><span class="muscle-tag">Scapula</span><span class="muscle-tag">Lats</span></td><td><span class="diff-badge diff-beginner">Recruit</span></td></tr>
+          <tr><td>Chin-Up</td><td class="mono" style="color:var(--acid-dim)">4 × 8</td><td><span class="muscle-tag">Biceps</span><span class="muscle-tag">Lats</span></td><td><span class="diff-badge diff-intermediate">Operator</span></td></tr>
+          <tr><td>Pull-Up</td><td class="mono" style="color:var(--acid-dim)">5 × 6</td><td><span class="muscle-tag">Lats</span><span class="muscle-tag">Rhomboids</span></td><td><span class="diff-badge diff-intermediate">Operator</span></td></tr>
+          <tr><td>Commando Pull-Up</td><td class="mono" style="color:var(--acid-dim)">3 × 6 EA</td><td><span class="muscle-tag">Lats</span><span class="muscle-tag">Biceps</span></td><td><span class="diff-badge diff-advanced">Elite</span></td></tr>
+          <tr><td>Muscle-Up</td><td class="mono" style="color:var(--acid-dim)">3 × max</td><td><span class="muscle-tag">Full Upper</span></td><td><span class="diff-badge diff-advanced">Elite</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="legs" class="workout-panel">
+      <table class="exercise-table">
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Muscles</th><th>Level</th></tr></thead>
+        <tbody>
+          <tr><td>Air Squat</td><td class="mono" style="color:var(--acid-dim)">4 × 25</td><td><span class="muscle-tag">Quads</span><span class="muscle-tag">Glutes</span></td><td><span class="diff-badge diff-beginner">Recruit</span></td></tr>
+          <tr><td>Walking Lunge</td><td class="mono" style="color:var(--acid-dim)">4 × 20 EA</td><td><span class="muscle-tag">Quads</span><span class="muscle-tag">Hamstrings</span></td><td><span class="diff-badge diff-beginner">Recruit</span></td></tr>
+          <tr><td>Bulgarian Split Squat</td><td class="mono" style="color:var(--acid-dim)">3 × 12 EA</td><td><span class="muscle-tag">Quads</span><span class="muscle-tag">Glutes</span></td><td><span class="diff-badge diff-intermediate">Operator</span></td></tr>
+          <tr><td>Jump Squat</td><td class="mono" style="color:var(--acid-dim)">4 × 15</td><td><span class="muscle-tag">Full Leg</span><span class="muscle-tag">Explosive</span></td><td><span class="diff-badge diff-intermediate">Operator</span></td></tr>
+          <tr><td>Pistol Squat</td><td class="mono" style="color:var(--acid-dim)">4 × 6 EA</td><td><span class="muscle-tag">Quads</span><span class="muscle-tag">Balance</span></td><td><span class="diff-badge diff-advanced">Elite</span></td></tr>
+          <tr><td>Shrimp Squat</td><td class="mono" style="color:var(--acid-dim)">3 × 5 EA</td><td><span class="muscle-tag">Quads</span><span class="muscle-tag">Hip Flex</span></td><td><span class="diff-badge diff-advanced">Elite</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="core" class="workout-panel">
+      <table class="exercise-table">
+        <thead><tr><th>Exercise</th><th>Duration / Reps</th><th>Muscles</th><th>Level</th></tr></thead>
+        <tbody>
+          <tr><td>Plank Hold</td><td class="mono" style="color:var(--acid-dim)">3 × 60s</td><td><span class="muscle-tag">Core</span><span class="muscle-tag">Transverse</span></td><td><span class="diff-badge diff-beginner">Recruit</span></td></tr>
+          <tr><td>Dead Bug</td><td class="mono" style="color:var(--acid-dim)">3 × 10 EA</td><td><span class="muscle-tag">Core</span><span class="muscle-tag">Hip Flex</span></td><td><span class="diff-badge diff-beginner">Recruit</span></td></tr>
+          <tr><td>Hollow Body Hold</td><td class="mono" style="color:var(--acid-dim)">4 × 30s</td><td><span class="muscle-tag">Core</span><span class="muscle-tag">Lats</span></td><td><span class="diff-badge diff-intermediate">Operator</span></td></tr>
+          <tr><td>L-Sit Hold</td><td class="mono" style="color:var(--acid-dim)">4 × 15s</td><td><span class="muscle-tag">Core</span><span class="muscle-tag">Hip Flex</span></td><td><span class="diff-badge diff-intermediate">Operator</span></td></tr>
+          <tr><td>Dragon Flag</td><td class="mono" style="color:var(--acid-dim)">3 × 5</td><td><span class="muscle-tag">Full Core</span></td><td><span class="diff-badge diff-advanced">Elite</span></td></tr>
+          <tr><td>Front Lever</td><td class="mono" style="color:var(--acid-dim)">3 × 8s</td><td><span class="muscle-tag">Lats</span><span class="muscle-tag">Core</span></td><td><span class="diff-badge diff-advanced">Elite</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="cardio" class="workout-panel">
+      <table class="exercise-table">
+        <thead><tr><th>Exercise</th><th>Duration</th><th>Target</th><th>Level</th></tr></thead>
+        <tbody>
+          <tr><td>Jumping Jacks</td><td class="mono" style="color:var(--acid-dim)">3 × 60s</td><td><span class="muscle-tag">Cardio Warmup</span></td><td><span class="diff-badge diff-beginner">Recruit</span></td></tr>
+          <tr><td>Mountain Climbers</td><td class="mono" style="color:var(--acid-dim)">4 × 30s</td><td><span class="muscle-tag">Core</span><span class="muscle-tag">Cardio</span></td><td><span class="diff-badge diff-beginner">Recruit</span></td></tr>
+          <tr><td>Interval Run (400m)</td><td class="mono" style="color:var(--acid-dim)">6 × repeats</td><td><span class="muscle-tag">VO2 Max</span></td><td><span class="diff-badge diff-intermediate">Operator</span></td></tr>
+          <tr><td>Burpee Complex</td><td class="mono" style="color:var(--acid-dim)">5 × 10</td><td><span class="muscle-tag">Full Body</span><span class="muscle-tag">HR</span></td><td><span class="diff-badge diff-intermediate">Operator</span></td></tr>
+          <tr><td>Ruck March (5kg)</td><td class="mono" style="color:var(--acid-dim)">5km</td><td><span class="muscle-tag">Endurance</span></td><td><span class="diff-badge diff-advanced">Elite</span></td></tr>
+          <tr><td>Sprint Pyramid</td><td class="mono" style="color:var(--acid-dim)">10–20–40–20–10m</td><td><span class="muscle-tag">Speed</span><span class="muscle-tag">Lactate</span></td><td><span class="diff-badge diff-advanced">Elite</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- INTERVAL TIMER -->
+<section class="timer-section">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;">
+      <span class="tag">SAMPLE SESSION</span>
+      <h2 class="section-title" style="text-align:center;">Try Day 1<br>Right Now</h2>
+      <p class="dim" style="margin-top:10px;font-size:14px;">10-minute foundation circuit — start the timer and follow along</p>
+    </div>
+    <div class="timer-app reveal">
+      <div class="timer-progress-bar">
+        <div class="timer-progress-fill" id="timerBar" style="width:100%"></div>
+      </div>
+      <div class="timer-exercise" id="timerExercise">Push-Ups</div>
+      <div class="timer-next" id="timerNext">Next: Rest 15s</div>
+      <div class="timer-display" id="timerDisplay">00:30</div>
+      <div class="timer-controls">
+        <button class="btn-timer btn-start" id="timerBtn" onclick="toggleTimer()">▶ START</button>
+        <button class="btn-timer btn-reset" onclick="resetTimer()">↺ RESET</button>
+      </div>
+      <div class="exercise-queue" id="timerQueue"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY THIS WORKS -->
+<section class="why-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">SCIENCE</span>
+      <h2 class="section-title">Built on<br>Field-Tested Science</h2>
+    </div>
+    <div class="features-grid reveal">
+      <div class="feature-card">
+        <div class="feature-icon">🧬</div>
+        <div class="feature-title">Progressive Overload</div>
+        <div class="feature-desc">Each week adds load via tempo, leverage, or volume — the same principle driving elite military PT programs worldwide.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">ATP-PC + Glycolytic</div>
+        <div class="feature-desc">Training across all three energy systems builds the explosive + endurance capacity required for combat readiness.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-title">Injury Prevention</div>
+        <div class="feature-desc">Each phase includes mobility, prehab, and joint prep protocols drawn from US Army physical readiness doctrine.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <div class="feature-title">Undulating Periodization</div>
+        <div class="feature-desc">Daily variation in intensity and volume prevents adaptation plateaus — critical for sustained progress over 12 weeks.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <div class="feature-title">Zero Equipment Needed</div>
+        <div class="feature-desc">Everything is bodyweight-only. Deploy the program from a barracks, a hotel room, a field, or your living room.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Data-Driven Pacing</div>
+        <div class="feature-desc">Rest intervals, rep targets, and session lengths are calibrated to your assessed fitness level — not a generic template.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="social-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">FIELD REPORTS</span>
+      <h2 class="section-title">Operators<br>Who Completed</h2>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">🪖</div>
+          <div><div class="testi-name">Marcus T.</div><div class="testi-rank">Infantry, Wainwright AB</div></div>
+        </div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">Went from failing my annual fitness test to scoring in the top 10% of my unit. The Phase 2 pull-up progression alone was worth it — went from 4 reps to 14 in 8 weeks.</div>
+        <div class="testi-result">📈 +10 pull-ups · Lost 8kg · Passed PFT with distinction</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">⚔️</div>
+          <div><div class="testi-name">Sgt. Priya K.</div><div class="testi-rank">Signal Corps, Petawawa</div></div>
+        </div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">I needed a program I could do in my bunkroom with no gear. This delivered. The nutrition targets were spot-on and the timer feature kept me honest on rest times.</div>
+        <div class="testi-result">🔥 −6kg body fat · First muscle-up at Week 11</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-header">
+          <div class="testi-avatar">🎯</div>
+          <div><div class="testi-name">James O.</div><div class="testi-rank">Reserves, Edmonton</div></div>
+        </div>
+        <div class="testi-stars">★★★★☆</div>
+        <div class="testi-text">Started as a total beginner with zero upper body strength. By Phase 3 I was doing diamond push-ups and hollow body holds. The progressive structure is legit — no fluff.</div>
+        <div class="testi-result">💪 0 → 15 push-ups · Passed basic fitness entry standard</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">INTEL BRIEFING</span>
+      <h2 class="section-title">Frequently<br>Asked</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do I need any equipment at all?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">No equipment required. Every exercise uses your bodyweight only. A pull-up bar is optional and unlocks additional variations, but the full program runs without one — we provide floor and door-frame alternatives for every pull movement.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          I'm a complete beginner — is this too hard?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Phase 1 is specifically designed for zero baseline. Every exercise has a Recruit-level regression. If you can drop to the floor and stand back up, you can start Day 1 today. The program grows with you — it's a ladder, not a wall.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How long are the actual workout sessions?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Phase 1 sessions run 35–40 minutes including warm-up. Phase 2 hits 45–50 minutes as volume increases. Phase 3 elite sessions can reach 60 minutes on heavy days. Rest days are 20-minute active recovery only.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Will this work for actual military fitness tests?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">The program directly targets Canadian Armed Forces (FORCE Evaluation), US Army (ACFT), and UK Army (PFA) standards. By Week 12, most trainees comfortably meet or exceed minimum standards. Elite scorers regularly emerge from Phase 3 grinders.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What if I miss a day?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">One missed day — just pick up where you left off, no need to repeat. Two or more consecutive days missed — drop back one training day and resume. The schedule is designed with two recovery days per week built in, so occasional misses don't derail the program.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is the nutrition plan included?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Yes. Your personalized calorie and macro targets are shown in your metrics report above. The full plan includes meal timing, pre/post workout nutrition, hydration targets, and a 7-day sample meal plan designed around military schedules and limited kitchen access.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXERCISE GALLERY -->
+<section class="exercise-gallery">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">TRAINING MODULES</span>
+      <h2 class="section-title">Exercise<br>Gallery</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <!-- Upper Body Card -->
+      <div class="gallery-card">
+        <img src="upperbody.jpg" alt="Upper Body training module">
+        <div class="gallery-overlay">
+          <h3>Upper Body</h3>
+          <ul>
+            <li>Pull Ups</li>
+            <li>Push Ups</li>
+            <li>Dips</li>
+            <li>Handstand Push Ups</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Core Card -->
+      <div class="gallery-card">
+        <img src="core.jpg" alt="Core training module">
+        <div class="gallery-overlay">
+          <h3>Core</h3>
+          <ul>
+            <li>Plank</li>
+            <li>Hanging Leg Raises</li>
+            <li>Russian Twists</li>
+            <li>V-Ups</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Endurance Card -->
+      <div class="gallery-card">
+        <img src="endurance.jpg" alt="Endurance training module">
+        <div class="gallery-overlay">
+          <h3>Endurance</h3>
+          <ul>
+            <li>Burpees</li>
+            <li>Mountain Climbers</li>
+            <li>Jump Squats</li>
+            <li>High Knees Run</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Full Body Card -->
+      <div class="gallery-card">
+        <img src="fullbody.jpg" alt="Full Body training module">
+        <div class="gallery-overlay">
+          <h3>Full Body</h3>
+          <ul>
+            <li>Bear Crawl</li>
+            <li>Moub Walk</li>
+            <li>Thrusters</li>
+            <li>Inchworm</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Skills & Advanced Card -->
+      <div class="gallery-card">
+        <img src="skills.jpg" alt="Skills & Advanced training module">
+        <div class="gallery-overlay">
+          <h3>Skills & Advanced</h3>
+          <ul>
+            <li>Muscle Ups</li>
+            <li>Front Lever Hold</li>
+            <li>L-Sit Hold</li>
+            <li>Handstand Hold</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS SAMPLE -->
+<section class="progress-sample">
+  <div class="progress-image">
+    <img src="progress.jpg" alt="Progress Tracker Example">
+  </div>
+  <div class="progress-text">
+    <h3>Progress Tracking</h3>
+    <p>Monitor your weekly workouts, calories burned and achievements using our built‑in tracker. Stay motivated as you watch your stats climb week after week.</p>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <div class="final-cta-bg"></div>
+  <div class="final-cta-content reveal">
+    <div class="tag" style="margin-bottom:20px;">MISSION BRIEFING COMPLETE</div>
+    <h2 class="cta-title">Your Plan<br>Is Ready.<br><span style="color:var(--acid);">Are You?</span></h2>
+    <p class="cta-sub">12 weeks. Zero excuses. No gym required. Start your program now and be a different person by Week 12.</p>
+    <button class="cta-primary" onclick="openModal()">CLAIM YOUR PROGRAM →</button>
+    <p class="guarantee-note mono">✓ 30-day money-back guarantee &nbsp;·&nbsp; ✓ No equipment &nbsp;·&nbsp; ✓ Works anywhere on Earth</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <!-- Footer branding updated to reflect the new program name and MicrOrbit attribution -->
+  <p class="logo" style="font-size:18px;margin-bottom:8px;">RANGER<span style="color:var(--acid)">:</span>FIT</p>
+  <p>© 2026 Ranger Fit Regiment. Built for operators. Trusted by soldiers. A product of MicrOrbit.</p>
+  <p style="margin-top:8px;font-size:11px;">This program is for informational purposes only. Consult a physician before starting any exercise program.</p>
+</footer>
+
+<!-- GET STARTED MODAL -->
+<div class="modal-overlay" id="modal" onclick="handleModalClick(event)">
+  <div class="modal-box" style="position:relative;">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="tag" style="margin-bottom:12px;">ENLIST NOW</div>
+    <h3 class="modal-title">Activate Your Plan</h3>
+    <p class="modal-sub">Enter your details to receive your full personalized 12-week military program.</p>
+    <div class="form-group">
+      <label class="form-label">Full Name</label>
+      <input type="text" class="form-input" placeholder="e.g. John Carter">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input type="email" class="form-input" placeholder="soldier@unit.ca">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Fitness Goal</label>
+      <select class="form-input" style="cursor:pointer;appearance:none;">
+        <option>Pass military fitness test</option>
+        <option>Lose fat & build muscle</option>
+        <option>General fitness & discipline</option>
+        <option>Prepare for basic training</option>
+        <option>Elite performance</option>
+      </select>
+    </div>
+    <button class="cta-primary" style="width:100%;display:block;margin-top:8px;" onclick="submitForm()">START MISSION →</button>
+    <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:12px;">No spam. Unsubscribe anytime. Your data stays on-mission.</p>
+  </div>
+</div>
+
+<script>
+/* ── MODAL ── */
+function openModal() {
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function handleModalClick(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+function submitForm() {
+  const btn = document.querySelector('.modal-box .cta-primary');
+  btn.textContent = '✓ MISSION BRIEFING SENT';
+  btn.style.background = '#60D060';
+  setTimeout(closeModal, 1800);
+}
+
+/* ── TABS ── */
+function switchTab(btn, tabId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.workout-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(tabId).classList.add('active');
+}
+
+/* ── PHASE SELECT ── */
+function selectPhase(card) {
+  document.querySelectorAll('.phase-card').forEach(c => c.classList.remove('active'));
+  card.classList.add('active');
+}
+
+/* ── FAQ ── */
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ── INTERVAL TIMER ── */
+const exercises = [
+  { name: 'Push-Ups', duration: 30 },
+  { name: 'Rest', duration: 15 },
+  { name: 'Air Squats', duration: 30 },
+  { name: 'Rest', duration: 15 },
+  { name: 'Mountain Climbers', duration: 30 },
+  { name: 'Rest', duration: 15 },
+  { name: 'Burpees', duration: 30 },
+  { name: 'Rest', duration: 20 },
+  { name: 'Plank Hold', duration: 45 },
+  { name: 'Rest', duration: 15 },
+  { name: 'Pull-Ups / Rows', duration: 30 },
+  { name: 'Rest', duration: 20 },
+  { name: 'Jump Squats', duration: 30 },
+  { name: 'COMPLETE ✓', duration: 10 },
+];
+
+let timerInterval = null;
+let currentExercise = 0;
+let timeLeft = exercises[0].duration;
+let isRunning = false;
+
+function renderQueue() {
+  const q = document.getElementById('timerQueue');
+  q.innerHTML = exercises.map((ex, i) =>
+    `<div class="queue-item ${i === currentExercise ? 'current' : i < currentExercise ? 'done' : ''}">${ex.name}</div>`
+  ).join('');
+}
+
+function updateTimerUI() {
+  const ex = exercises[currentExercise];
+  document.getElementById('timerExercise').textContent = ex.name;
+  const next = exercises[currentExercise + 1];
+  document.getElementById('timerNext').textContent = next ? `Next: ${next.name} (${next.duration}s)` : 'Final exercise!';
+  const secs = String(timeLeft).padStart(2, '0');
+  document.getElementById('timerDisplay').textContent = `00:${secs}`;
+  const pct = (timeLeft / ex.duration) * 100;
+  document.getElementById('timerBar').style.width = pct + '%';
+  renderQueue();
+}
+
+function toggleTimer() {
+  if (isRunning) {
+    clearInterval(timerInterval);
+    isRunning = false;
+    document.getElementById('timerBtn').textContent = '▶ RESUME';
+  } else {
+    isRunning = true;
+    document.getElementById('timerBtn').textContent = '⏸ PAUSE';
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      if (timeLeft <= 0) {
+        currentExercise++;
+        if (currentExercise >= exercises.length) {
+          clearInterval(timerInterval);
+          isRunning = false;
+          document.getElementById('timerBtn').textContent = '✓ DONE';
+          document.getElementById('timerDisplay').textContent = '00:00';
+          document.getElementById('timerBar').style.width = '0%';
+          renderQueue();
+          return;
+        }
+        timeLeft = exercises[currentExercise].duration;
+        // Flash on exercise change
+        const disp = document.getElementById('timerExercise');
+        disp.style.color = 'var(--amber)';
+        setTimeout(() => disp.style.color = '', 400);
+      }
+      updateTimerUI();
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  isRunning = false;
+  currentExercise = 0;
+  timeLeft = exercises[0].duration;
+  document.getElementById('timerBtn').textContent = '▶ START';
+  updateTimerUI();
+}
+
+updateTimerUI();
+
+/* ── ANIMATE PROGRESS BARS ON SCROLL ── */
+const progressObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.progress-fill').forEach(bar => {
+        const w = bar.getAttribute('data-width') || bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => { bar.style.width = w; }, 100);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.metric-panel').forEach(el => progressObserver.observe(el));
+
+/* ── CALORIE CALCULATION ── */
+function calculateCalories(e) {
+  e.preventDefault();
+  const gender = document.getElementById('gender').value;
+  const age = parseFloat(document.getElementById('age').value);
+  const height = parseFloat(document.getElementById('height').value);
+  const weight = parseFloat(document.getElementById('weight').value);
+  const activity = parseFloat(document.getElementById('activity').value);
+  const goal = document.getElementById('goal').value;
+  if (isNaN(age) || isNaN(height) || isNaN(weight)) {
+    alert('Please complete all fields.');
+    return;
+  }
+  let bmr = gender === 'male'
+    ? (10 * weight + 6.25 * height - 5 * age + 5)
+    : (10 * weight + 6.25 * height - 5 * age - 161);
+  let tdee = bmr * activity;
+  if (goal === 'loss') {
+    tdee -= 500;
+  } else if (goal === 'gain') {
+    tdee += 300;
+  }
+  if (tdee < 0) tdee = 0;
+  const waterLiters = weight * 0.033;
+  const proteinCalories = tdee * 0.25;
+  const carbsCalories = tdee * 0.50;
+  const fatCalories = tdee * 0.25;
+  const proteinGrams = Math.round(proteinCalories / 4);
+  const carbsGrams = Math.round(carbsCalories / 4);
+  const fatGrams = Math.round(fatCalories / 9);
+  const resultEl = document.getElementById('calorieResult');
+  resultEl.innerHTML = '<p>Your estimated daily energy needs: <strong>' + Math.round(tdee) + '</strong> kcal.</p>' +
+    '<p>Suggested macros — Protein: <strong>' + proteinGrams + ' g</strong>, Carbs: <strong>' + carbsGrams + ' g</strong>, Fat: <strong>' + fatGrams + ' g</strong>.</p>' +
+    '<p>Recommended water intake: <strong>' + waterLiters.toFixed(2) + '</strong> litres per day.</p>';
+  resultEl.style.display = 'block';
+  const calsEl = document.getElementById('dailyCaloriesVal');
+  if (calsEl) calsEl.textContent = Math.round(tdee);
+  const pEl = document.getElementById('proteinVal');
+  if (pEl) pEl.textContent = proteinGrams + 'g';
+  const cEl = document.getElementById('carbsVal');
+  if (cEl) cEl.textContent = carbsGrams + 'g';
+  const fEl = document.getElementById('fatVal');
+  if (fEl) fEl.textContent = fatGrams + 'g';
+}
+</script>
+</body>
+</html>
